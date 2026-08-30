@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <math.h>
 
 double* gaussElimination(double **M, int lines, int columns) {
     double *x = (double*)calloc(lines, sizeof(double));
@@ -8,23 +9,40 @@ double* gaussElimination(double **M, int lines, int columns) {
         return NULL;
     }
 
-    for (int k = 0; k < lines - 1; k++) {
+    for (int k = 0; k < lines -1; k++) {
+        // Partial pivoting
+        int maxIndex = k;
+        double max_val = fabs(M[k][k]);
+        for (int i = k + 1; i < lines; i++) {
+            if (fabs(M[i][k]) > max_val) {
+                max_val = fabs(M[i][k]);
+                maxIndex = i;
+            }
+        }
+        // Swap rows
+        if (maxIndex != k) {
+            for (int j = 0; j < columns; j++) {
+                double temp = M[k][j];
+                M[k][j] = M[maxIndex][j];
+                M[maxIndex][j] = temp;
+            }
+        }
+
         for (int i = k + 1; i < lines; i++) {
             double factor = M[i][k] / M[k][k];
             for (int j = k; j < columns; j++) {
                 M[i][j] -= factor * M[k][j];
             }
         }
-    }
 
-    for (int i = lines - 1; i >= 0; i--) {
-        x[i] = M[i][columns - 1];
-        for (int j = i + 1; j < lines; j++) {
-            x[i] -= M[i][j] * x[j];
+        for (int i = lines - 1; i >= 0; i--) {
+            x[i] = M[i][columns - 1];
+            for (int j = i + 1; j < lines; j++) {
+                x[i] -= M[i][j] * x[j];
+            }
+            x[i] /= M[i][i];
         }
-        x[i] /= M[i][i];
     }
-
     return x;
 }
 
