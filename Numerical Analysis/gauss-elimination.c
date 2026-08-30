@@ -67,6 +67,7 @@ int main() {
         M[i] = M[0] + i * columns;
     }
 
+    // Example augmented matrix for the system of equations
     M[0][0] = 2; M[0][1] = 1; M[0][2] = -1; M[0][3] = 8;
     M[1][0] = -3; M[1][1] = -1; M[1][2] = 2; M[1][3] = -11;
     M[2][0] = -2; M[2][1] = 1; M[2][2] = 2; M[2][3] = -3;
