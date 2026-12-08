@@ -1,16 +1,28 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-vector<vector<int>> adj_matriz(int v, int e, vector<pair<int,int>>& m) {
+vector<vector<int>> adjacency_matrix(int v, int e, vector<pair<int,int>>& m) {
 
-    vector<vector<int>> matriz(v, vector<int>(v, 0));
+    vector<vector<int>> matrix(v, vector<int>(v, 0));
 
     for (int i = 0; i < e; i++) {
-        matriz[m[i].first -1][m[i].second -1] = 1;
-        matriz[m[i].second -1][m[i].first -1] = 1;
+        matrix[m[i].first -1][m[i].second -1] = 1;
+        matrix[m[i].second -1][m[i].first -1] = 1;
     }
 
-    return matriz;
+    return matrix;
+}
+
+vector<vector<int>> incidence_matrix(int v, int e, vector<pair<int,int>>& m) {
+
+    vector<vector<int>> matrix(v, vector<int>(e, 0));
+
+    for (int i = 0; i < e; i++) {
+        matrix[m[i].first -1][i] = 1;
+        matrix[m[i].second -1][i] = 1;
+    }
+
+    return matrix;
 }
 
 vector<list<int>> adj_linked_list(int v, int e, vector<pair<int,int>>& m) {
@@ -26,7 +38,6 @@ vector<list<int>> adj_linked_list(int v, int e, vector<pair<int,int>>& m) {
 }
 
 void read_linked_list(vector<list<int>>& list) {
-    cout << "\n" << "linked adjacency list" << "\n";
     for (int i = 1; i < list.size(); i++) {
         cout << "[" << i << "]";
         for (int neighbor : list[i]) {
@@ -37,11 +48,10 @@ void read_linked_list(vector<list<int>>& list) {
     cout << "\n";
 }
 
-void read_matriz(vector<vector<int>>& matriz) {
-    cout << "\n" << "Adjacency Matrix" << "\n";
-    for (int i = 0; i < matriz.size(); i++) {
-        for (int j = 0; j < matriz[i].size(); j++) {
-            cout << matriz[i][j] << "\t";
+void read_matrix(vector<vector<int>>& matrix) {
+    for (int i = 0; i < matrix.size(); i++) {
+        for (int j = 0; j < matrix[i].size(); j++) {
+            cout << matrix[i][j] << "\t";
         }
         cout << "\n";
     }
@@ -57,9 +67,15 @@ int main() {
     for (int i = 0; i < e; i++)
         cin >> m[i].first >> m[i].second;
 
-    vector<vector<int>> matriz = adj_matriz(v, e, m);
-    read_matriz(matriz);
+    vector<vector<int>> adj_matrix = adjacency_matrix(v, e, m);
+    cout << "\n" << "Adjacency Matrix" << "\n";
+    read_matrix(adj_matrix);
 
     vector<list<int>> list = adj_linked_list(v, e, m);
+    cout << "\n" << "linked adjacency list" << "\n";
     read_linked_list(list);
+
+    vector<vector<int>> inc_matrix = incidence_matrix(v, e, m);
+    cout << "\n" << "Incidence Matrix" << "\n";
+    read_matrix(inc_matrix);
 }
