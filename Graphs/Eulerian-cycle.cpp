@@ -1,25 +1,21 @@
 #include <bits/stdc++.h>
-#include <utility.hpp>
+#include <graphs-utility.hpp>
 using namespace std;
 
-struct Graph {
-    int v;
-    int e;
-    vector<int> m;
-    vector<vector<int>> adjacency_matrix;
-    vector<list<int>> adj_linked_list;
-    vector<vector<int>> incidence_matrix;
-};
+void Generator_Eulerian_Cycle(Graph g) {
+    stack<int> s;
 
-// bool isEulerianCycle()
+}
 
 int main() {
-    int v, e;
-    cin >> v >> e;
+    int n, m;
+    cin >> n >> m;
 
-    vector<pair<int,int>> m(e, pair<int,int>(0, 0));
+    vector<pair<int,int>> e(m, pair<int,int>(0, 0));
 
-    for (int i = 0; i < e; i++)
-        cin >> m[i].first >> m[i].second;
+    for (int i = 0; i < m; i++)
+        cin >> e[i].first >> e[i].second;
+
+    Graph g(n, m, e);
 
 }
