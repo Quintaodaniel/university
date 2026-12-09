@@ -6,8 +6,11 @@ vector<vector<int>> adjacency_matrix(int v, int e, vector<pair<int,int>>& m) {
     vector<vector<int>> matrix(v, vector<int>(v, 0));
 
     for (int i = 0; i < e; i++) {
-        matrix[m[i].first -1][m[i].second -1] = 1;
-        matrix[m[i].second -1][m[i].first -1] = 1;
+        matrix[m[i].first -1][m[i].second -1]++;
+
+        if (m[i].first == m[i].second) continue;
+
+        matrix[m[i].second -1][m[i].first -1]++;
     }
 
     return matrix;
@@ -31,6 +34,9 @@ vector<list<int>> adj_linked_list(int v, int e, vector<pair<int,int>>& m) {
 
     for (int i = 0; i < e; i++) {
         list[m[i].first].push_back(m[i].second);
+
+        if (m[i].first == m[i].second) continue;
+
         list[m[i].second].push_back(m[i].first);
     }
 
