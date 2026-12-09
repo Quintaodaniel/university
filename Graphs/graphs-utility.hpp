@@ -8,15 +8,24 @@ class Graph {
         int n;
         int m;
         vector<pair<int,int>> e;
-
+        vector<vector<int>> adj_matrix;
+        vector<vector<int>> inc_matrix;
+        vector<list<int>> adj_list;
+        
         Graph(int num_vertice, int num_edge, vector<pair<int,int>> edge_vector) : n(num_vertice), m(num_edge), e(edge_vector) {}
 
-        void fill_structs() {
+        void get_adj_matrix() {
             this->adj_matrix = adjacency_matrix(this->n, this->m, this->e);
-            this->inc_matrix = incidence_matrix(this->n, this->m, this->e);
-            this->adj_list = adj_linked_list(this->n, this->m, this->e);
         }
 
+        void get_inc_matrix() {
+            this->inc_matrix = incidence_matrix(this->n, this->m, this->e);
+        }
+
+        void get_adj_list() {
+            this->adj_list = adj_linked_list(this->n, this->m, this->e);
+        }
+        
         void read_linked_list(vector<list<int>>& list) {
             for (int i = 1; i < list.size(); i++) {
                 cout << "[" << i << "]";
@@ -39,9 +48,6 @@ class Graph {
         }
 
     private:
-        vector<vector<int>> adj_matrix;
-        vector<vector<int>> inc_matrix;
-        vector<list<int>> adj_list;
 
         vector<vector<int>> adjacency_matrix(int n, int m, vector<pair<int,int>>& e) {
 
